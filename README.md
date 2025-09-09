@@ -68,21 +68,6 @@ JWT + bcrypt authentication
 
 Cloudinary file uploads
 
-Transaction management & validation
-
-📂 Project Structure
-MultiSellerBookstore/
- ├── frontend/ (React Native)
- │   ├── src/components, screens, navigation, services, context, styles
- │   ├── assets/
- │   └── App.js
- ├── backend/ (Node.js + Express)
- │   ├── config, controllers, middleware, routes
- │   ├── .env
- │   └── index.js
- └── documentation/
-     ├── README.md
-     └── database_schema.sql
 
 🚀 Installation & Setup
 Prerequisites
@@ -98,7 +83,7 @@ MySQL (v8.0+)
 Android Studio / Xcode (for testing)
 
 1. Clone Repo
-git clone https://github.com/yourusername/MultiSellerBookstore.git
+git clone [https://github.com/johnkhore5911/multi-seller-bookstore.git](https://github.com/johnkhore5911/multi-seller-bookstore.git)
 cd MultiSellerBookstore
 
 2. Backend Setup
