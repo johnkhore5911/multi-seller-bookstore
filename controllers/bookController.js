@@ -183,51 +183,6 @@ exports.deleteBook = async (req, res) => {
   }
 };
 
-// Also update the updateBook function to clean up old images when replacing
-// exports.updateBook = async (req, res) => {
-//   const { id } = req.params;
-//   const { title, description, price, stock, image_url: imageUrlFromBody } = req.body;
-//   const seller_id = req.user.userId;
-
-//   try {
-//     // Get current book data to check for existing image
-//     const [books] = await db.execute(
-//       'SELECT image_url FROM books WHERE id = ? AND seller_id = ?',
-//       [id, seller_id]
-//     );
-//     if (books.length === 0) {
-//       return res.status(404).json({ message: 'Book not found or not authorized.' });
-//     }
-
-//     const currentBook = books[0];
-//     let finalImageUrl = imageUrlFromBody || null;
-//     let shouldDeleteOldImage = false;
-
-//     // If new file uploaded, use it and mark old image for deletion
-//     if (req.file && req.file.buffer) {
-//       const result = await uploadBufferToCloudinary(req.file.buffer);
-//       finalImageUrl = result.secure_url;
-//       shouldDeleteOldImage = true;
-//     }
-
-//     // Update the book in database
-//     await db.execute(
-//       'UPDATE books SET title = ?, description = ?, price = ?, stock = ?, image_url = ? WHERE id = ?',
-//       [title, description, price, stock, finalImageUrl, id]
-//     );
-
-//     // Delete old image from Cloudinary if a new one was uploaded
-//     if (shouldDeleteOldImage && currentBook.image_url && currentBook.image_url !== finalImageUrl) {
-//       console.log('Deleting old image from Cloudinary:', currentBook.image_url);
-//       await deleteImageFromCloudinary(currentBook.image_url);
-//     }
-
-//     res.json({ message: 'Book updated successfully!', image_url: finalImageUrl });
-//   } catch (error) {
-//     console.error('Update book error:', error);
-//     res.status(500).json({ message: 'Server error', error: error.message });
-//   }
-// };
 
 // Update book (optionally replace image)
 exports.updateBook = async (req, res) => {
