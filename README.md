@@ -1,212 +1,184 @@
 📚 MultiSellerBookstore – React Native Mobile App
 <div align="center"> <img src="https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Native"> <img src="https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js"> <img src="https://img.shields.io/badge/Express.js-404D59?style=for-the-badge" alt="Express.js"> <img src="https://img.shields.io/badge/MySQL-00000F?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL"> <img src="https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens" alt="JWT"> <img src="https://img.shields.io/badge/Cloudinary-3448C5?style=for-the-badge&logo=Cloudinary&logoColor=white" alt="Cloudinary"> </div>
-🎯 Project Overview
 
-MultiSellerBookstore is a full-stack mobile app that enables users to buy & sell books through a modern Instagram-like interface.
+MultiSellerBookstore
+A modern mobile e-commerce app for buying and selling books
 
-Users can switch roles dynamically:
+Overview
+MultiSellerBookstore is a full-stack React Native mobile application that enables users to buy and sell books in a unified marketplace. Built with role-based access control, users can seamlessly switch between Buyer and Seller modes within the same app.
 
-Buyer Mode → Browse, purchase books, manage cart & orders
+Features
+For Buyers:
 
-Seller Mode → List books, track sales, manage inventory
+Browse books in an Instagram-like feed
 
-✨ Key Features
+View detailed book information
 
-📱 Cross-platform app (React Native)
+Add items to cart and checkout
 
-🔄 Buyer ↔ Seller dynamic role switching
+Track order status and history
 
-🛒 Complete e-commerce flow (cart, checkout, orders)
+For Sellers:
 
-📊 Seller dashboard with sales analytics
+Add and manage book listings
 
-🖼️ Cloudinary-based image uploads
+Upload book cover images
 
-🔐 JWT Authentication with role-based access
+Monitor sales dashboard
 
-🎨 Responsive UI with professional design
+Update order fulfillment status
 
-🛠️ Tech Stack
+Technical Features:
 
-Frontend: React Native, React Navigation, Hook Form, Axios, AsyncStorage, Expo Image Picker, Vector Icons
-Backend: Node.js, Express.js, MySQL, JWT, bcrypt, Multer, Cloudinary
-Database: MySQL with connection pooling
-Others: dotenv, CORS
+JWT authentication with role-based access
 
-📱 App Features
-🛍️ Buyer
+Dynamic role switching without re-login
 
-Instagram-like feed of books
+Cloudinary image upload integration
 
-Product detail & add-to-cart
+Real-time order management
 
-Cart management with totals
+Tech Stack
+Frontend: React Native, Expo, React Navigation
 
-Order history & tracking
+Backend: Node.js, Express.js
 
-Advanced search & filtering
+Database: MySQL
 
-🏪 Seller
+Authentication: JWT
 
-Add / edit / delete books
+Image Storage: Cloudinary
 
-Sales analytics dashboard
+State Management: React Context API
 
-Order management (update status)
-
-Real-time stock monitoring
-
-Cloudinary image upload
-
-🔧 Backend API
-
-RESTful design with role-based access
-
-Full CRUD for users, books, cart, orders
-
-JWT + bcrypt authentication
-
-Cloudinary file uploads
-
-Transaction management & validation
-
-📂 Project Structure
+Project Structure
+text
 MultiSellerBookstore/
- ├── frontend/ (React Native)
- │   ├── src/components, screens, navigation, services, context, styles
- │   ├── assets/
- │   └── App.js
- ├── backend/ (Node.js + Express)
- │   ├── config, controllers, middleware, routes
- │   ├── .env
- │   └── index.js
- └── documentation/
-     ├── README.md
-     └── database_schema.sql
-
-🚀 Installation & Setup
+├── frontend/                    # React Native app
+│   ├── src/
+│   │   ├── components/         # Reusable UI components
+│   │   ├── screens/            # App screens (auth, buyer, seller)
+│   │   ├── navigation/         # React Navigation setup
+│   │   ├── services/           # API service layer
+│   │   └── context/            # Global state management
+│   └── package.json
+├── backend/                     # Node.js API server
+│   ├── config/                 # Database & Cloudinary config
+│   ├── controllers/            # Business logic
+│   ├── middleware/             # Auth & upload middleware
+│   ├── routes/                 # API endpoints
+│   └── package.json
+└── README.md
+Getting Started
 Prerequisites
-
 Node.js (v16+)
 
-npm or yarn
+MySQL (v8+)
 
-React Native CLI / Expo CLI
-
-MySQL (v8.0+)
+React Native CLI or Expo CLI
 
 Android Studio / Xcode (for testing)
 
-1. Clone Repo
-git clone https://github.com/yourusername/MultiSellerBookstore.git
-cd MultiSellerBookstore
+Backend Setup
+Install dependencies:
 
-2. Backend Setup
+bash
 cd backend
 npm install
+Configure environment variables:
 
-
-Create .env file:
-
-DB_HOST=127.0.0.1
+bash
+# Create .env file with:
+DB_HOST=localhost
 DB_USER=root
-DB_PASSWORD=your_mysql_password
+DB_PASSWORD=your_password
 DB_NAME=bookstore_db
-DB_PORT=3306
-JWT_SECRET=your_super_secret_jwt_key
-PORT=3000
+JWT_SECRET=your_jwt_secret
 CLOUDINARY_CLOUD_NAME=your_cloud_name
 CLOUDINARY_API_KEY=your_api_key
 CLOUDINARY_API_SECRET=your_api_secret
+PORT=3000
+Setup database:
 
+sql
+CREATE DATABASE bookstore_db;
+-- Run the provided SQL schema
+Start server:
 
-Run backend:
-
+bash
 npm start
+Frontend Setup
+Install dependencies:
 
-3. Frontend Setup
-cd ../frontend
+bash
+cd frontend
 npm install
+Configure API URL:
 
+javascript
+// In src/services/api.js
+const API_BASE_URL = 'http://YOUR_IP:3000/api';
+Run the app:
 
-Update src/services/api.js:
+bash
+npm start
+# or
+expo start
+API Endpoints
+Method	Endpoint	Description
+POST	/api/auth/register	User registration
+POST	/api/auth/login	User login
+GET	/api/books	Get all books
+POST	/api/books	Add new book
+GET	/api/cart	Get user cart
+POST	/api/orders	Create order
+GET	/api/orders/buyer	Get buyer orders
+GET	/api/orders/seller	Get seller orders
+Database Schema
+sql
+-- Users table
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  email VARCHAR(255) UNIQUE NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  role ENUM('buyer', 'seller') NOT NULL
+);
 
-const API_BASE_URL = 'http://YOUR_LOCAL_IP:3000/api';
+-- Books table
+CREATE TABLE books (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  seller_id INT,
+  title VARCHAR(255) NOT NULL,
+  description TEXT,
+  price DECIMAL(10,2) NOT NULL,
+  stock INT DEFAULT 0,
+  image_url VARCHAR(500),
+  FOREIGN KEY (seller_id) REFERENCES users(id)
+);
+Screenshots
+Add screenshots of your app here
 
+Contact
+Developer: John Khore
+Email: johnkhore26@gmail.com
+Phone: +91 9056653906
 
-Run app:
+License
+This project is built as part of a technical assignment demonstrating full-stack mobile app development capabilities.
 
-npx react-native run-android   # For Android
-npx react-native run-ios       # For iOS
-npx expo start                 # If using Expo
+⭐ Star this repo if you found it helpful!
 
-🎮 Usage Guide
+This README is much cleaner, easier to read, and GitHub-friendly. It follows best practices with:
 
-Register as Buyer or Seller (can switch roles anytime)
+Clear sections and headings
 
-As Buyer → browse, add to cart, order & track
+Proper code blocks
 
-As Seller → list books, view sales, manage orders
+Table formatting for API endpoints
 
-Role switching happens seamlessly without logout
+Professional structure
 
-🔐 Security
+Contact information
 
-JWT stateless authentication
-
-Role-based access control
-
-Passwords hashed with bcrypt
-
-Token expiration handling
-
-📊 API Endpoints (Sample)
-
-Auth: POST /api/auth/register, POST /api/auth/login
-
-Books: GET /api/books, POST /api/books (seller only)
-
-Cart: GET /api/cart, POST /api/cart
-
-Orders: POST /api/orders, GET /api/orders/buyer, GET /api/orders/seller
-
-🎨 Design System
-
-Brand Colors: Orange (#FF6B35), Blue (#2E3192), Yellow (#FFD23F)
-
-Reusable components: Custom Buttons, Inputs, Cards, Spinners
-
-Clean UI with professional layout
-
-🚧 Development Notes
-
-Role switching relaxed for dev
-
-Cloudinary integration for scalable storage
-
-Uses connection pooling for DB
-
-Error handling with friendly messages
-
-Future Enhancements:
-
-Push notifications for orders
-
-Payment gateway integration
-
-Ratings & reviews
-
-Advanced analytics
-
-📞 Contact
-
-👨‍💻 Developer: John Khore
-📧 Email: johnkhore26@gmail.com
-
-📱 Phone: +91 9056653906
-
-📄 License
-
-Developed as an assignment project to demonstrate full-stack React Native + Node.js skills.
-
-<div align="center"> <h3>⭐ If you found this project helpful, please give it a star! ⭐</h3> </div>
+Concise but comprehensive information
