@@ -66,6 +66,7 @@ Follow these instructions to get a copy of the project up and running on your lo
 
 ## 🔧 Environment Variables
 --- Database Configuration ---
+```
 DB_HOST=your_database_host
 DB_USER=your_database_username
 DB_PASSWORD=your_database_password
@@ -82,7 +83,7 @@ PORT=3000
 CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
 CLOUDINARY_API_KEY=your_cloudinary_api_key
 CLOUDINARY_API_SECRET=your_cloudinary_api_secret
-
+```
 ---
 
 ## 📖 API Endpoints
