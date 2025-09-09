@@ -1,6 +1,5 @@
-# 📚 MultiSellerBookstore – React Native Mobile App
+# 📚 MultiSellerBookstore – Backend API
 
-![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)
 ![Express.js](https://img.shields.io/badge/Express.js-404D59?style=for-the-badge)
 ![MySQL](https://img.shields.io/badge/MySQL-00000F?style=for-the-badge&logo=mysql&logoColor=white)
@@ -10,189 +9,156 @@
 ---
 
 ## 🎯 Project Overview
-**MultiSellerBookstore** is a full-stack mobile app that enables users to **buy & sell books** through an Instagram-like interface.  
 
-Users can switch roles dynamically:  
-- **Buyer Mode** → Browse, purchase books, manage cart & orders  
-- **Seller Mode** → List books, track sales, manage inventory  
+This repository contains the backend server for the **MultiSellerBookstore** mobile application. It is a robust REST API built with **Node.js** and **Express.js**, designed to handle all business logic, data storage, and authentication for the app.
+
+The API facilitates a complete e-commerce workflow, allowing users to register as either buyers or sellers, manage book listings, handle shopping carts, and process orders. It uses a **MySQL** database for data persistence, **bcrypt.js** for secure password hashing, and integrates with **Cloudinary** for seamless image asset management.
 
 ---
 
 ## ✨ Key Features
-- 📱 Cross-platform app (React Native)  
-- 🔄 Buyer ↔ Seller dynamic role switching  
-- 🛒 Complete e-commerce flow (cart, checkout, orders)  
-- 📊 Seller dashboard with sales analytics  
-- 🖼️ Cloudinary-based image uploads  
-- 🔐 JWT Authentication with role-based access  
-- 🎨 Responsive UI with professional design  
+
+-   **Secure User Authentication**: Robust user registration and login system using **bcrypt** for password hashing and **JSON Web Tokens (JWT)** for session management. Tokens expire after 24 hours.
+-   **Role-Based Access Control (RBAC)**: Middleware protects routes by differentiating between `Buyer` and `Seller` roles, ensuring users can only access authorized endpoints.
+-   **Full Book Management (for Sellers)**: Complete CRUD (Create, Read, Update, Delete) functionality for book listings.
+-   **Cloudinary Image Uploads**: Handles `multipart/form-data` for book image uploads via `multer`, storing them efficiently in the cloud. It also manages image deletion from Cloudinary when a book is deleted or its image is updated.
+-   **Complete Shopping Cart System (for Buyers)**: Full cart functionality, including adding, updating quantities, removing items, and clearing the cart.
+-   **Transactional Order Processing**: End-to-end order management using SQL transactions to ensure data integrity. When an order is placed, stock is updated and the cart is cleared atomically.
+-   **Segregated Data Views**: Provides dedicated endpoints for sellers to view their sales dashboard and for buyers to view their order history.
 
 ---
 
-## 🛠️ Tech Stack
-**Frontend:** React Native, React Navigation, Hook Form, Axios, AsyncStorage, Expo Image Picker, Vector Icons  
-**Backend:** Node.js, Express.js, MySQL, JWT, bcrypt, Multer, Cloudinary  
-**Database:** MySQL with connection pooling  
-**Others:** dotenv, CORS  
+
+## 🚀 Getting Started
+
+Follow these instructions to get a copy of the project up and running on your local machine for development and testing purposes.
+
+### Prerequisites
+
+-   [Node.js](https://nodejs.org/) (v14 or higher)
+-   [npm](https://www.npmjs.com/)
+-   A running [MySQL](https://www.mysql.com/) database instance
+-   A [Cloudinary](https://cloudinary.com/) account for API keys
+
+### Installation
+
+1.  **Clone the repository**
+    ```
+    git clone https://github.com/johnkhore5911/multi-seller-bookstore.git
+    cd multi-seller-bookstore
+    ```
+
+2.  **Install NPM packages**
+    ```
+    npm install
+    ```
+
+3.  **Create and configure the environment file**
+    Create a `.env` file in the root of the project and add the necessary environment variables. See the section below for the required format.
+
+4.  **Start the server**
+    ```
+    npm start
+    ```
+    The server will start running on the port defined in your `.env` file (e.g., `http://localhost:3000`).
 
 ---
 
-## 📱 App Features
+## 🔧 Environment Variables
+--- Database Configuration ---
+DB_HOST=your_database_host
+DB_USER=your_database_username
+DB_PASSWORD=your_database_password
+DB_NAME=your_database_name
+DB_PORT=3306
 
-### 🛍️ Buyer
-- Instagram-like feed of books  
-- Product detail & add-to-cart  
-- Cart management with totals  
-- Order history & tracking  
-- Advanced search & filtering  
+--- JWT Configuration ---
+JWT_SECRET=your_super_secret_jwt_key
 
-### 🏪 Seller
-- Add / edit / delete books  
-- Sales analytics dashboard  
-- Order management (update status)  
-- Real-time stock monitoring  
-- Cloudinary image upload  
+--- Server Port ---
+PORT=3000
 
-### 🔧 Backend API
-- RESTful design with role-based access  
-- Full CRUD for users, books, cart, orders  
-- JWT + bcrypt authentication  
-- Cloudinary file uploads  
-- Transaction management & validation  
+--- Cloudinary Configuration ---
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 
 ---
 
-## 📂 Project Structure
+## 📖 API Endpoints
+
+The base URL for all API endpoints is `/api`.
+
+### Authentication (`/api/auth`)
+
+| Method | Endpoint      | Description                          | Auth Required |
+| :----- | :------------ | :----------------------------------- | :------------ |
+| `POST` | `/register`   | Register a new user (buyer or seller). | No            |
+| `POST` | `/login`      | Authenticate a user and get a JWT.     | No            |
+
+### Books (`/api/books`)
+
+| Method   | Endpoint           | Description                                    | Auth Required | Role     |
+| :------- | :----------------- | :--------------------------------------------- | :------------ | :------- |
+| `GET`    | `/`                | Get all available books for the storefront.    | No            | N/A      |
+| `GET`    | `/seller/my-books` | Get all books listed by the logged-in seller.  | Yes (JWT)     | Seller   |
+| `GET`    | `/:id`             | Get a single book by its ID.                   | No            | N/A      |
+| `POST`   | `/`                | Add a new book (requires `multipart/form-data`). | Yes (JWT)     | Seller   |
+| `PUT`    | `/:id`             | Update a book's details (optional new image).  | Yes (JWT)     | Seller   |
+| `DELETE` | `/:id`             | Delete a book from the listings.               | Yes (JWT)     | Seller   |
+
+### Cart (`/api/cart`)
+
+| Method   | Endpoint   | Description                           | Auth Required | Role   |
+| :------- | :--------- | :------------------------------------ | :------------ | :----- |
+| `GET`    | `/`        | Get the logged-in buyer's cart.       | Yes (JWT)     | Buyer  |
+| `POST`   | `/`        | Add a book to the cart.               | Yes (JWT)     | Buyer  |
+| `PUT`    | `/:bookId` | Update a cart item's quantity.        | Yes (JWT)     | Buyer  |
+| `DELETE` | `/:bookId` | Remove a specific item from the cart. | Yes (JWT)     | Buyer  |
+| `DELETE` | `/`        | Clear the entire cart.                | Yes (JWT)     | Buyer  |
+
+### Orders (`/api/orders`)
+
+| Method | Endpoint             | Description                                | Auth Required | Role   |
+| :----- | :------------------- | :----------------------------------------- | :------------ | :----- |
+| `POST` | `/`                  | Create an order from the user's cart.      | Yes (JWT)     | Buyer  |
+| `GET`  | `/buyer`             | Get all orders placed by the logged-in buyer. | Yes (JWT)     | Buyer  |
+| `GET`  | `/seller`            | Get all sales received by the logged-in seller.| Yes (JWT)     | Seller |
+| `PUT`  | `/:orderId/status`   | Update the status of a specific order.     | Yes (JWT)     | Seller |
+
+---
+
+## 📁 File Structure
 ```text
-MultiSellerBookstore/
- ├── frontend/ (React Native)
- │   ├── src/components, screens, navigation, services, context, styles
- │   ├── assets/
- │   └── App.js
- ├── backend/ (Node.js + Express)
- │   ├── config, controllers, middleware, routes
- │   ├── .env
- │   └── index.js
- └── documentation/
-     ├── README.md
-     └── database_schema.sql
+├── config/
+│ ├── cloudinary.js # Cloudinary configuration and connection
+│ └── db.js # MySQL database connection pool
+├── controllers/
+│ ├── authController.js # Logic for user registration and login
+│ ├── bookController.js # Logic for book CRUD and image handling
+│ ├── cartController.js # Logic for all shopping cart operations
+│ └── orderController.js # Logic for order creation and management
+├── middleware/
+│ ├── authMiddleware.js # JWT validation and role-based access control
+│ └── upload.js # Multer configuration for file uploads
+├── routes/
+│ ├── authRoutes.js # Defines authentication endpoints
+│ ├── bookRoutes.js # Defines book-related endpoints
+│ ├── cartRoutes.js # Defines cart-related endpoints
+│ └── orderRoutes.js # Defines order-related endpoints
+├── .env # Environment variables (ignored by git)
+├── .gitignore # Specifies files for git to ignore
+├── index.js # Main server entry point
+├── package.json # Project dependencies and scripts
+└── README.md # Project documentation
 ```
 
-🚀 Installation & Setup
-Prerequisites
-
-Node.js (v16+)
-
-npm or yarn
-
-React Native CLI / Expo CLI
-
-MySQL (v8.0+)
-
-Android Studio / Xcode (for testing)
-
-1. Clone Repo
-git clone [https://github.com/johnkhore5911/multi-seller-bookstore.git](https://github.com/johnkhore5911/multi-seller-bookstore.git)
-cd MultiSellerBookstore
-
-2. Backend Setup
-cd backend
-npm install
+To run this project, you will need to create a `.env` file in the project's root directory and add the following variables.
 
 
-Create .env file:
-
-DB_HOST=127.0.0.1
-DB_USER=root
-DB_PASSWORD=your_mysql_password
-DB_NAME=bookstore_db
-DB_PORT=3306
-JWT_SECRET=your_super_secret_jwt_key
-PORT=3000
-CLOUDINARY_CLOUD_NAME=your_cloud_name
-CLOUDINARY_API_KEY=your_api_key
-CLOUDINARY_API_SECRET=your_api_secret
 
 
-Run backend:
-
-npm start
-
-3. Frontend Setup
-cd ../frontend
-npm install
-
-
-Update src/services/api.js:
-
-const API_BASE_URL = 'http://YOUR_LOCAL_IP:3000/api';
-
-
-Run app:
-
-npx react-native run-android   # For Android
-npx react-native run-ios       # For iOS
-npx expo start                 # If using Expo
-
-🎮 Usage Guide
-
-Register as Buyer or Seller (can switch roles anytime)
-
-As Buyer → browse, add to cart, order & track
-
-As Seller → list books, view sales, manage orders
-
-Role switching happens seamlessly without logout
-
-🔐 Security
-
-JWT stateless authentication
-
-Role-based access control
-
-Passwords hashed with bcrypt
-
-Token expiration handling
-
-📊 API Endpoints (Sample)
-
-Auth: POST /api/auth/register, POST /api/auth/login
-
-Books: GET /api/books, POST /api/books (seller only)
-
-Cart: GET /api/cart, POST /api/cart
-
-Orders: POST /api/orders, GET /api/orders/buyer, GET /api/orders/seller
-
-🎨 Design System
-
-Brand Colors: Orange (#FF6B35), Blue (#2E3192), Yellow (#FFD23F)
-
-Reusable components: Custom Buttons, Inputs, Cards, Spinners
-
-Clean UI with professional layout
-
-🚧 Development Notes
-
-Role switching relaxed for dev
-
-Cloudinary integration for scalable storage
-
-Uses connection pooling for DB
-
-Error handling with friendly messages
-
-Future Enhancements:
-
-Push notifications for orders
-
-Payment gateway integration
-
-Ratings & reviews
-
-Advanced analytics
-
-📞 Contact
+## 📞 Contact
 
 👨‍💻 Developer: John Khore
 📧 Email: johnkhore26@gmail.com
