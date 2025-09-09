@@ -1,73 +1,82 @@
-📚 MultiSellerBookstore – React Native Mobile App
-<div align="center"> <img src="https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Native"> <img src="https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js"> <img src="https://img.shields.io/badge/Express.js-404D59?style=for-the-badge" alt="Express.js"> <img src="https://img.shields.io/badge/MySQL-00000F?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL"> <img src="https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens" alt="JWT"> <img src="https://img.shields.io/badge/Cloudinary-3448C5?style=for-the-badge&logo=Cloudinary&logoColor=white" alt="Cloudinary"> </div>
-🎯 Project Overview
+# 📚 MultiSellerBookstore – React Native Mobile App
 
-MultiSellerBookstore is a full-stack mobile app that enables users to buy & sell books through a modern Instagram-like interface.
+![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)
+![Express.js](https://img.shields.io/badge/Express.js-404D59?style=for-the-badge)
+![MySQL](https://img.shields.io/badge/MySQL-00000F?style=for-the-badge&logo=mysql&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens)
+![Cloudinary](https://img.shields.io/badge/Cloudinary-3448C5?style=for-the-badge&logo=Cloudinary&logoColor=white)
 
-Users can switch roles dynamically:
+---
 
-Buyer Mode → Browse, purchase books, manage cart & orders
+## 🎯 Project Overview
+**MultiSellerBookstore** is a full-stack mobile app that enables users to **buy & sell books** through an Instagram-like interface.  
 
-Seller Mode → List books, track sales, manage inventory
+Users can switch roles dynamically:  
+- **Buyer Mode** → Browse, purchase books, manage cart & orders  
+- **Seller Mode** → List books, track sales, manage inventory  
 
-✨ Key Features
+---
 
-📱 Cross-platform app (React Native)
+## ✨ Key Features
+- 📱 Cross-platform app (React Native)  
+- 🔄 Buyer ↔ Seller dynamic role switching  
+- 🛒 Complete e-commerce flow (cart, checkout, orders)  
+- 📊 Seller dashboard with sales analytics  
+- 🖼️ Cloudinary-based image uploads  
+- 🔐 JWT Authentication with role-based access  
+- 🎨 Responsive UI with professional design  
 
-🔄 Buyer ↔ Seller dynamic role switching
+---
 
-🛒 Complete e-commerce flow (cart, checkout, orders)
+## 🛠️ Tech Stack
+**Frontend:** React Native, React Navigation, Hook Form, Axios, AsyncStorage, Expo Image Picker, Vector Icons  
+**Backend:** Node.js, Express.js, MySQL, JWT, bcrypt, Multer, Cloudinary  
+**Database:** MySQL with connection pooling  
+**Others:** dotenv, CORS  
 
-📊 Seller dashboard with sales analytics
+---
 
-🖼️ Cloudinary-based image uploads
+## 📱 App Features
 
-🔐 JWT Authentication with role-based access
+### 🛍️ Buyer
+- Instagram-like feed of books  
+- Product detail & add-to-cart  
+- Cart management with totals  
+- Order history & tracking  
+- Advanced search & filtering  
 
-🎨 Responsive UI with professional design
+### 🏪 Seller
+- Add / edit / delete books  
+- Sales analytics dashboard  
+- Order management (update status)  
+- Real-time stock monitoring  
+- Cloudinary image upload  
 
-🛠️ Tech Stack
+### 🔧 Backend API
+- RESTful design with role-based access  
+- Full CRUD for users, books, cart, orders  
+- JWT + bcrypt authentication  
+- Cloudinary file uploads  
+- Transaction management & validation  
 
-Frontend: React Native, React Navigation, Hook Form, Axios, AsyncStorage, Expo Image Picker, Vector Icons
-Backend: Node.js, Express.js, MySQL, JWT, bcrypt, Multer, Cloudinary
-Database: MySQL with connection pooling
-Others: dotenv, CORS
+---
 
-📱 App Features
-🛍️ Buyer
-
-Instagram-like feed of books
-
-Product detail & add-to-cart
-
-Cart management with totals
-
-Order history & tracking
-
-Advanced search & filtering
-
-🏪 Seller
-
-Add / edit / delete books
-
-Sales analytics dashboard
-
-Order management (update status)
-
-Real-time stock monitoring
-
-Cloudinary image upload
-
-🔧 Backend API
-
-RESTful design with role-based access
-
-Full CRUD for users, books, cart, orders
-
-JWT + bcrypt authentication
-
-Cloudinary file uploads
-
+## 📂 Project Structure
+```text
+MultiSellerBookstore/
+ ├── frontend/ (React Native)
+ │   ├── src/components, screens, navigation, services, context, styles
+ │   ├── assets/
+ │   └── App.js
+ ├── backend/ (Node.js + Express)
+ │   ├── config, controllers, middleware, routes
+ │   ├── .env
+ │   └── index.js
+ └── documentation/
+     ├── README.md
+     └── database_schema.sql
+```
 
 🚀 Installation & Setup
 Prerequisites
